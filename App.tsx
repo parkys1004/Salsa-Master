@@ -2,6 +2,12 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Menu, X, ArrowUp, ChevronRight, BookOpen, Sparkles, ChevronDown, Crown } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { ChapterView } from './components/ChapterView';
+import {
+  LevelRoadmapInfographic,
+  MusicAnatomyInfographic,
+  PartnerConnectionInfographic,
+  MusicSocialInfographic,
+} from './components/Infographic';
 import { BOOK_DATA } from './constants';
 
 const App: React.FC = () => {
@@ -237,6 +243,18 @@ const App: React.FC = () => {
            {BOOK_DATA.chapters.map((chapter, index) => (
              <React.Fragment key={chapter.id}>
                <ChapterView chapter={chapter} />
+
+               {/* 인포그래픽: 레벨 로드맵 (인트로 다음) */}
+               {index === 0 && <LevelRoadmapInfographic />}
+
+               {/* 인포그래픽: 음악 해부도 (Part 1 다음) */}
+               {index === 1 && <MusicAnatomyInfographic />}
+
+               {/* 인포그래픽: 파트너 연결 기술 (Part 2 다음) */}
+               {index === 2 && <PartnerConnectionInfographic />}
+
+               {/* 인포그래픽: 뮤지컬리티 & 소셜 (Part 3 다음) */}
+               {index === 3 && <MusicSocialInfographic />}
 
                {/* Table of Contents Card (Inserted after Intro) */}
                {index === 0 && (

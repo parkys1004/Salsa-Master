@@ -235,6 +235,30 @@ const InteractiveChecklist: React.FC<{ content: string; storageKey: string }> = 
   );
 };
 
+// DanceHive CTA Banner
+const DanceHiveBanner: React.FC = () => (
+  <div className="my-4 flex justify-center">
+    <a
+      href="https://dancehive.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative inline-flex items-center gap-4 px-7 py-4 rounded-2xl overflow-hidden bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-xl shadow-violet-500/25 hover:shadow-violet-500/50 hover:-translate-y-1 transition-all duration-300 select-none"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* hover overlay */}
+      <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      <span className="relative text-2xl">💃</span>
+      <div className="relative leading-tight">
+        <div className="text-[10px] font-bold opacity-70 uppercase tracking-[0.2em] mb-0.5">
+          배운 동작을 지금 바로 연습해보세요
+        </div>
+        <div className="text-sm font-black">댄스하이브 바로가기</div>
+      </div>
+      <ExternalLink size={15} className="relative ml-1 group-hover:translate-x-0.5 transition-transform duration-300 flex-shrink-0" />
+    </a>
+  </div>
+);
+
 // Deluxe Accordion Item Component
 const DeluxeAccordionItem: React.FC<{ item: string; index: number; renderContent: (text: string) => React.ReactNode }> = ({ item, index, renderContent }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -398,9 +422,13 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, isAppendix = 
           }
 
           // Standard Rendering
+          const showBanner = !isAppendix
+            && chapter.id !== 'intro'
+            && (idx % 2 === 1 || idx === chapter.content.length - 1);
+
           return (
             <div key={idx} id={section.id} className="group scroll-mt-32">
-              
+
               <div className="flex items-start gap-4 mb-8">
                   <div className="hidden lg:flex flex-col items-center gap-1 mt-1">
                       <div className={`w-2.5 h-2.5 rounded-full shadow-[0_0_10px_rgba(79,70,229,0.5)] bg-indigo-600 dark:bg-indigo-500`}></div>
@@ -410,11 +438,11 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, isAppendix = 
                       {section.title}
                   </h3>
               </div>
-              
+
               <div className="grid grid-cols-1 gap-10 pl-0 lg:pl-6">
                 {section.items.map((item, i) => (
                   <div key={i} className={`relative p-6 md:p-10 rounded-3xl border transition-all duration-500 group/card overflow-hidden bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-2xl hover:shadow-indigo-500/5 dark:hover:shadow-none`}>
-                    
+
                     {/* Background Hover Effect */}
                     <div className={`absolute inset-0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 rounded-3xl -z-10 bg-gradient-to-br from-indigo-50/50 to-transparent dark:from-indigo-900/10`}></div>
 
@@ -451,6 +479,9 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, isAppendix = 
                   </div>
                 ))}
               </div>
+
+              {/* DanceHive CTA — 홀수 섹션 + 마지막 섹션 뒤에 표시 */}
+              {showBanner && <DanceHiveBanner />}
             </div>
           );
         })}
