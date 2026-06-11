@@ -1,7 +1,7 @@
 import React from 'react';
 
 /* ═══════════════════════════════════════════════════════════
-   1. 나의 바차타 여정 — 레벨 로드맵
+   1. 나의 살사 여정 — 레벨 로드맵
 ═══════════════════════════════════════════════════════════ */
 export const LevelRoadmapInfographic: React.FC = () => {
   const levels = [
@@ -13,7 +13,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
       dot: 'bg-emerald-500',
       barColor: 'bg-emerald-400',
       goal: '혼자서 스텝 밟기',
-      skills: ['음악 이해 & 박자', '베이직 스텝', '힙 액션 & 탭', '4박자 타이밍'],
+      skills: ['음악 이해 & 클라베', '베이직 스텝 (On1)', '체중 이동', '8박자 타이밍'],
       duration: '1~3개월',
     },
     {
@@ -24,7 +24,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
       dot: 'bg-sky-500',
       barColor: 'bg-sky-400',
       goal: '파트너와 함께 움직이기',
-      skills: ['프레임 & 홀딩', '턴 (부엘타)', 'CBL 패턴', '리드 & 팔로우'],
+      skills: ['프레임 & 홀딩', '코파 & 턴', 'CBL 패턴', '리드 & 팔로우'],
       duration: '3~9개월',
     },
     {
@@ -35,7 +35,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
       dot: 'bg-amber-500',
       barColor: 'bg-amber-400',
       goal: '음악에 몸으로 반응하기',
-      skills: ['바디 웨이브', '아이솔레이션', '뮤지컬리티', '스타일링'],
+      skills: ['샤인 & 풋워크', '셋엔타 패턴', '뮤지컬리티', '스타일링'],
       duration: '9개월~2년',
     },
     {
@@ -46,7 +46,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
       dot: 'bg-rose-500',
       barColor: 'bg-rose-400',
       goal: '소셜 댄스의 제왕',
-      skills: ['즉흥 improvisation', '음악 해석', '소셜 에티켓', '파트너 빛내기'],
+      skills: ['즉흥 improvisation', '클라베 해석', '소셜 에티켓', '파트너 빛내기'],
       duration: '2년 이상',
     },
   ];
@@ -63,7 +63,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
             ✦ Visual Summary ✦
           </span>
           <h2 className="text-3xl lg:text-5xl font-black text-slate-900 dark:text-white mb-4 break-keep leading-tight">
-            🗺️ 나의 바차타 여정
+            🗺️ 나의 살사 여정
           </h2>
           <div className="flex justify-center gap-1.5 mb-4">
             {levels.map(l => (
@@ -124,7 +124,7 @@ export const LevelRoadmapInfographic: React.FC = () => {
 };
 
 /* ═══════════════════════════════════════════════════════════
-   2. 바차타 음악 완전 해부도
+   2. 살사 음악 완전 해부도
 ═══════════════════════════════════════════════════════════ */
 interface InstrumentCardProps {
   name: string;
@@ -162,40 +162,48 @@ const InstrumentCard: React.FC<InstrumentCardProps> = ({
 export const MusicAnatomyInfographic: React.FC = () => {
   const instruments: InstrumentCardProps[] = [
     {
-      name: '레킨토 (Requinto)', icon: '🎸', role: '리드 기타 · 멜로디',
-      sound: '"띵띵띵딩~" 높은 음', response: '발끝 & 풋워크로 반응',
-      bg: 'bg-teal-50 dark:bg-teal-950/40',
-      border: 'border-teal-200 dark:border-teal-700/50',
-      dot: 'bg-teal-500',
-      labelColor: 'text-teal-700 dark:text-teal-300',
-    },
-    {
-      name: '세군다 (Segunda)', icon: '🎸', role: '리듬 기타 · 그루브',
-      sound: '"청청청청" 리듬', response: '힙으로 스윙감 표현',
-      bg: 'bg-sky-50 dark:bg-sky-950/40',
-      border: 'border-sky-200 dark:border-sky-700/50',
-      dot: 'bg-sky-500',
-      labelColor: 'text-sky-700 dark:text-sky-300',
-    },
-    {
-      name: '봉고 (Bongos)', icon: '🥁', role: '타악기 · 에너지',
-      sound: '"두두두두-탁!"', response: '어깨 쉐이크로 반응',
-      bg: 'bg-orange-50 dark:bg-orange-950/40',
-      border: 'border-orange-200 dark:border-orange-700/50',
-      dot: 'bg-orange-500',
-      labelColor: 'text-orange-700 dark:text-orange-300',
-    },
-    {
-      name: '구이라 (Güira)', icon: '🪘', role: '금속 타악기 · 비트',
-      sound: '"촥촥촥촥"', response: '비트 기준점 & 힙',
+      name: '클라베 (Clave)', icon: '🪘', role: '리듬의 뼈대 · 심장',
+      sound: '"딱-딱-딱... 딱-딱"', response: '타이밍의 기준 & 스텝',
       bg: 'bg-red-50 dark:bg-red-950/40',
       border: 'border-red-200 dark:border-red-700/50',
       dot: 'bg-red-500',
       labelColor: 'text-red-700 dark:text-red-300',
     },
     {
-      name: '베이스 (Bass)', icon: '🎵', role: '리듬의 뼈대',
-      sound: '"쿵... 쿵..."', response: '무게중심 이동 신호',
+      name: '콩가 (Congas)', icon: '🥁', role: '주 타악기 · 그루브',
+      sound: '"둥-딱-둥-딱" 툼바오', response: '힙으로 그루브 표현',
+      bg: 'bg-orange-50 dark:bg-orange-950/40',
+      border: 'border-orange-200 dark:border-orange-700/50',
+      dot: 'bg-orange-500',
+      labelColor: 'text-orange-700 dark:text-orange-300',
+    },
+    {
+      name: '팀발레스 (Timbales)', icon: '🥁', role: '금속 드럼 · 에너지',
+      sound: '"챙챙!" 필인(Fill-in)', response: '에너지 UP & 프리즈',
+      bg: 'bg-yellow-50 dark:bg-yellow-950/40',
+      border: 'border-yellow-200 dark:border-yellow-700/50',
+      dot: 'bg-yellow-500',
+      labelColor: 'text-yellow-700 dark:text-yellow-300',
+    },
+    {
+      name: '피아노 몬투노 (Piano Montuno)', icon: '🎹', role: '반복 멜로디 · 색채',
+      sound: '"땡-땡-땡-땡" 반복', response: '샤인 & 풋워크 전환',
+      bg: 'bg-teal-50 dark:bg-teal-950/40',
+      border: 'border-teal-200 dark:border-teal-700/50',
+      dot: 'bg-teal-500',
+      labelColor: 'text-teal-700 dark:text-teal-300',
+    },
+    {
+      name: '관악기 (Brass)', icon: '🎺', role: '트럼펫·트롬본 · 멜로디',
+      sound: '"빠빠빵!" 브라스 히트', response: '프리즈 & 에너지 폭발',
+      bg: 'bg-sky-50 dark:bg-sky-950/40',
+      border: 'border-sky-200 dark:border-sky-700/50',
+      dot: 'bg-sky-500',
+      labelColor: 'text-sky-700 dark:text-sky-300',
+    },
+    {
+      name: '베이스 (Bass)', icon: '🎸', role: '리듬의 뿌리 · 그루브',
+      sound: '"쿵-따-쿵..." 툼바오', response: '무게중심 이동 신호',
       bg: 'bg-purple-50 dark:bg-purple-950/40',
       border: 'border-purple-200 dark:border-purple-700/50',
       dot: 'bg-purple-500',
@@ -215,10 +223,10 @@ export const MusicAnatomyInfographic: React.FC = () => {
             ✦ Visual Summary ✦
           </span>
           <h2 className="text-3xl lg:text-5xl font-black text-slate-900 dark:text-white mb-4 break-keep leading-tight">
-            🎸 바차타 음악 완전 해부도
+            🎺 살사 음악 완전 해부도
           </h2>
-          <div className="w-16 h-1.5 bg-gradient-to-r from-teal-500 via-orange-500 to-purple-500 rounded-full mx-auto mb-4" />
-          <p className="text-slate-500 dark:text-slate-400 text-base">5가지 악기를 귀로 분리하면, 몸이 알아서 반응한다</p>
+          <div className="w-16 h-1.5 bg-gradient-to-r from-red-500 via-orange-500 to-purple-500 rounded-full mx-auto mb-4" />
+          <p className="text-slate-500 dark:text-slate-400 text-base">6가지 악기를 귀로 분리하면, 몸이 알아서 반응한다</p>
         </div>
 
         {/* Top 3 */}
@@ -232,7 +240,7 @@ export const MusicAnatomyInfographic: React.FC = () => {
         <div className="flex justify-center items-center gap-6 my-4">
           <div className="flex-1 h-px bg-gradient-to-r from-transparent to-slate-200 dark:to-slate-700" />
           <div className="relative flex-shrink-0 w-20 h-20 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-slate-600 dark:border-slate-700">
-            <span className="text-3xl select-none">💃</span>
+            <span className="text-3xl select-none">🕺</span>
           </div>
           <div className="text-center flex-shrink-0">
             <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">댄서</div>
@@ -241,17 +249,17 @@ export const MusicAnatomyInfographic: React.FC = () => {
           <div className="flex-1 h-px bg-gradient-to-l from-transparent to-slate-200 dark:to-slate-700" />
         </div>
 
-        {/* Bottom 2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 max-w-2xl mx-auto">
+        {/* Bottom 3 */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
           {instruments.slice(3).map(inst => (
             <InstrumentCard key={inst.name} {...inst} />
           ))}
         </div>
 
         {/* Bottom Tip */}
-        <div className="relative mt-8 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 p-5 text-center text-white shadow-lg shadow-orange-500/30">
+        <div className="relative mt-8 rounded-2xl bg-gradient-to-r from-red-500 to-orange-600 p-5 text-center text-white shadow-lg shadow-orange-500/30">
           <p className="font-bold text-base lg:text-lg break-keep">
-            🎧 악기 하나씩 분리해서 들으면, 몸이 자동으로 반응하기 시작한다!
+            🎧 클라베를 귀로 잡으면, 박자를 절대 잃지 않는다!
           </p>
         </div>
       </div>
@@ -267,7 +275,7 @@ export const PartnerConnectionInfographic: React.FC = () => {
     {
       name: 'Open Position',
       icon: '↔️',
-      desc: '넓은 거리, 자유로운 턴',
+      desc: '넓은 거리, 샤인·턴에 적합',
       detail: '팔꿈치 살짝 굽혀 손목 연결',
       bg: 'bg-sky-50 dark:bg-sky-950/40',
       border: 'border-sky-200 dark:border-sky-700/50',
@@ -275,16 +283,16 @@ export const PartnerConnectionInfographic: React.FC = () => {
     {
       name: 'Close Position',
       icon: '🫂',
-      desc: '밀착 — 심장이 서로 느끼는 위치',
+      desc: '중거리 — 살사의 기본 홀드',
       detail: '오른손 팔로워 등 · 왼손 연결',
       bg: 'bg-indigo-50 dark:bg-indigo-950/40',
       border: 'border-indigo-200 dark:border-indigo-700/50',
     },
     {
-      name: 'Half-Open',
+      name: 'Side-by-Side',
       icon: '🤝',
-      desc: '중간 거리 — 가장 범용적',
-      detail: '사이드 바이 사이드 기본 연결',
+      desc: '나란히 — 패턴 전환 시 사용',
+      detail: '같은 방향 · 어깨 나란히',
       bg: 'bg-violet-50 dark:bg-violet-950/40',
       border: 'border-violet-200 dark:border-violet-700/50',
     },
@@ -292,10 +300,10 @@ export const PartnerConnectionInfographic: React.FC = () => {
 
   const techniques = [
     {
-      name: '부엘타 (Vuelta)',
-      icon: '💫',
-      desc: '스포팅 기법으로 어지럼 없이 회전',
-      detail: '시선 고정 → 빠르게 돌기',
+      name: '코파 (Copa)',
+      icon: '👑',
+      desc: '오버헤드 아치 — 살사의 시그니처 턴',
+      detail: '머리 위 아치 통과 회전',
       badgeBg: 'bg-teal-500',
       bg: 'bg-teal-50 dark:bg-teal-950/40',
       border: 'border-teal-200 dark:border-teal-700/50',
@@ -374,7 +382,7 @@ export const PartnerConnectionInfographic: React.FC = () => {
             </div>
 
             <div className="flex sm:flex-col items-center justify-center gap-2 flex-shrink-0 py-2">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-indigo-500 flex items-center justify-center text-white text-base shadow-lg">❤️</div>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-indigo-500 flex items-center justify-center text-white text-base shadow-lg">🔥</div>
               <div className="text-center">
                 <div className="text-xs font-black text-slate-700 dark:text-slate-200 bg-gradient-to-r from-rose-50 to-indigo-50 dark:from-rose-950/40 dark:to-indigo-950/40 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 whitespace-nowrap">
                   CONNECTION
@@ -428,23 +436,23 @@ export const PartnerConnectionInfographic: React.FC = () => {
 ═══════════════════════════════════════════════════════════ */
 export const MusicSocialInfographic: React.FC = () => {
   const instrumentReactions = [
-    { inst: '레킨토', body: '발끝 & 풋워크' },
-    { inst: '봉고', body: '어깨 쉐이크' },
-    { inst: '구이라', body: '힙 & 비트 기준' },
-    { inst: '베이스', body: '무게중심 이동' },
+    { inst: '클라베', body: '스텝 타이밍 기준' },
+    { inst: '콩가', body: '힙 그루브 & 체중이동' },
+    { inst: '팀발레스', body: '에너지 UP & 프리즈' },
+    { inst: '브라스 히트', body: '프리즈 & 강조 동작' },
   ];
 
   const songParts = [
     { part: '인트로', action: '기다리고 리듬 파악', color: 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200' },
-    { part: '버스', action: '기본 패턴 시작', color: 'bg-orange-200 dark:bg-orange-800/60 text-orange-800 dark:text-orange-200' },
-    { part: '코러스', action: '에너지 UP ↑ 큰 패턴', color: 'bg-red-200 dark:bg-red-900/60 text-red-800 dark:text-red-200' },
-    { part: '브릿지', action: '센슈얼 & 바디 웨이브', color: 'bg-purple-200 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200' },
+    { part: '버소', action: '기본 패턴 시작', color: 'bg-orange-200 dark:bg-orange-800/60 text-orange-800 dark:text-orange-200' },
+    { part: '코로', action: '에너지 UP ↑ 큰 패턴', color: 'bg-red-200 dark:bg-red-900/60 text-red-800 dark:text-red-200' },
+    { part: '맘보', action: '샤인 & 즉흥 풋워크', color: 'bg-purple-200 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200' },
     { part: '아웃트로', action: '마무리 & 정중한 끝', color: 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200' },
   ];
 
   const improvSteps = [
     { step: '1', label: '듣기', icon: '👂' },
-    { step: '2', label: '느끼기', icon: '💗' },
+    { step: '2', label: '느끼기', icon: '🔥' },
     { step: '3', label: '연결', icon: '🔗' },
     { step: '4', label: '표현', icon: '✨' },
   ];
@@ -480,12 +488,12 @@ export const MusicSocialInfographic: React.FC = () => {
           {/* 악기 반응 가이드 */}
           <div className="rounded-2xl bg-teal-50 dark:bg-teal-950/40 border-2 border-teal-200 dark:border-teal-700/50 p-6 shadow-sm hover:shadow-lg transition-all">
             <div className="font-black text-teal-700 dark:text-teal-300 text-base mb-5 flex items-center gap-2">
-              🎸 악기 반응 가이드
+              🎺 악기 반응 가이드
             </div>
             <div className="space-y-3">
               {instrumentReactions.map(r => (
                 <div key={r.inst} className="flex items-center gap-3 text-sm">
-                  <span className="text-xs font-bold text-slate-600 dark:text-slate-400 bg-white/70 dark:bg-black/20 border border-teal-100 dark:border-teal-800 rounded-lg px-2.5 py-1 w-16 text-center flex-shrink-0">
+                  <span className="text-xs font-bold text-slate-600 dark:text-slate-400 bg-white/70 dark:bg-black/20 border border-teal-100 dark:border-teal-800 rounded-lg px-2.5 py-1 w-20 text-center flex-shrink-0">
                     {r.inst}
                   </span>
                   <span className="text-teal-500 font-black text-base">→</span>

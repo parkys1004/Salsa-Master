@@ -40,11 +40,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <Music size={20} />
             </div>
             <h1 className="text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-            LATIN DANCE <br/><span className="text-indigo-600 dark:text-indigo-400">BACHATA</span>
+            LATIN DANCE <br/><span className="text-indigo-600 dark:text-indigo-400">SALSA</span>
             </h1>
         </div>
         <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-2 pl-1">
-          BACHATA MASTER GUIDE 2026
+          SALSA MASTER GUIDE 2026
         </p>
       </div>
       
